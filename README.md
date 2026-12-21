@@ -16,7 +16,9 @@ block OS Desktop is developed as a separate edition from block OS Web Edition. B
 ## Edition-specific implementations
 
 - Web Edition: HTML, CSS, JavaScript, and browser APIs
-- Desktop Edition: Linux system services, native filesystem access, and desktop application integration
+- Desktop Edition: Linux system services, native filesystem access, desktop application integration, and Linux-compatible app packages
+
+The `.bapp` format is reserved for Web Edition for now. Desktop Edition will use Linux-compatible application package formats; the exact format is still an open architecture decision.
 
 The shared specification does not require the internal code or storage mechanisms to be identical.
 
