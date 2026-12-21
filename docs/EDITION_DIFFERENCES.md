@@ -25,7 +25,7 @@ The editions share the same user-facing specifications, but they do not share th
 - Appearance and interaction patterns
 - Application catalog and user-facing workflows
 - Settings categories and option semantics
-- Branding, icons, and theme definitions
+- Branding, icons, theme definitions, wallpapers, and shared visual assets
 
 ### Platform-specific
 
@@ -35,6 +35,7 @@ The editions share the same user-facing specifications, but they do not share th
 - Application packaging and execution (`.bapp` is Web Edition-only; Desktop Edition uses Linux-compatible formats)
 - Network configuration and process management
 - Persistence and platform permission handling
+- Asset packaging and display adaptation (Desktop Edition reuses Web Edition wallpapers and shared visual assets where practical)
 
 ## 4. Important compatibility rule
 
