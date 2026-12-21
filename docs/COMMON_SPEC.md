@@ -50,6 +50,15 @@ This includes:
 
 The Web Edition assets are the preferred source of truth. The two wallpapers supplied for this project are designated as the Light-mode wallpaper and Dark-mode wallpaper, respectively. Keep one canonical copy where practical and package or convert assets for Desktop Edition as part of its build. Desktop Edition may adapt image sizing, cropping, scaling, or file formats for different screen sizes and display systems, but should preserve the original appearance. New Desktop-only assets should be created only when a platform feature genuinely requires them.
 
-## 7. Change policy
+## 7. Startup screen
+
+The user-provided black startup graphic featuring the white block OS logo and wordmark is the designated boot splash visual for Desktop Edition.
+
+- Display it during system startup.
+- Preserve the logo and wordmark proportions; do not redraw or replace the supplied artwork with a text approximation.
+- Scale it cleanly for supported display resolutions while keeping it centered on a black background.
+- The startup screen is separate from the Light and Dark desktop wallpapers.
+
+## 8. Change policy
 
 A user-facing change to a shared feature should be reviewed for both editions. If a feature cannot be supported on one edition, document the limitation and provide a consistent explanation in the UI.
