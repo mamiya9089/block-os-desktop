@@ -11,7 +11,7 @@ The editions share the same user-facing specifications, but they do not share th
 | Runtime | Browser | Linux |
 | UI technology | HTML, CSS, JavaScript | To be selected; native or web-based shell |
 | Files | Browser file APIs and permitted browser storage | Linux filesystem |
-| Applications | Web applications | Linux applications and block OS apps |
+| Applications | Web applications; `.bapp` packages (Web-only for now) | Linux applications and block OS apps; Linux-compatible package formats |
 | Settings storage | Browser-managed storage | System configuration and user settings |
 | Network | Browser networking APIs | Linux networking services |
 | Process management | Browser-managed | Linux process and service management |
@@ -32,7 +32,7 @@ The editions share the same user-facing specifications, but they do not share th
 - Boot process and system services
 - Hardware and driver support
 - Filesystem access and permissions
-- Application packaging and execution
+- Application packaging and execution (`.bapp` is Web Edition-only; Desktop Edition uses Linux-compatible formats)
 - Network configuration and process management
 - Persistence and platform permission handling
 
@@ -48,5 +48,5 @@ The following decisions remain open and must not be treated as finalized:
 - Desktop shell implementation technology
 - Display server and window management approach
 - Installer and live-ISO build system
-- Application packaging format
+- Exact Linux application package format(s) for Desktop Edition
 - Exact hardware support targets
