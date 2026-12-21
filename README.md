@@ -11,7 +11,7 @@ block OS Desktop is developed as a separate edition from block OS Web Edition. B
 - Same desktop visual design and interaction model
 - Same application names, core features, and user-facing behavior
 - Same settings categories, options, and workflows
-- Shared branding, icons, and theme definitions
+- Shared branding, icons, theme definitions, wallpapers, and visual assets (reuse the Web Edition assets wherever practical)
 
 ## Edition-specific implementations
 
@@ -19,6 +19,8 @@ block OS Desktop is developed as a separate edition from block OS Web Edition. B
 - Desktop Edition: Linux system services, native filesystem access, desktop application integration, and Linux-compatible app packages
 
 The `.bapp` format is reserved for Web Edition for now. Desktop Edition will use Linux-compatible application package formats; the exact format is still an open architecture decision.
+
+The Desktop Edition should reuse the Web Edition's existing wallpapers and visual assets wherever practical. Image scaling, cropping, and packaging may be adapted for Linux displays, but the visual design should remain consistent.
 
 The shared specification does not require the internal code or storage mechanisms to be identical.
 
