@@ -40,7 +40,15 @@ A setting that depends on unavailable platform capabilities must be represented 
 
 ## 6. Themes and visual assets
 
-Shared theme tokens and assets should be maintained in a platform-neutral format where practical. Each edition may adapt rendering details while preserving the same intended appearance.
+The Desktop Edition should reuse the existing Web Edition visual assets wherever practical, rather than creating duplicate replacements.
+
+This includes:
+- Default and selectable wallpapers
+- Background images and other decorative graphics
+- Logos, icons, and shared illustrations
+- Theme definitions, colors, and visual tokens
+
+The Web Edition assets are the preferred source of truth. Keep one canonical copy where practical and package or convert assets for Desktop Edition as part of its build. Desktop Edition may adapt image sizing, cropping, scaling, or file formats for different screen sizes and display systems, but should preserve the original appearance. New Desktop-only assets should be created only when a platform feature genuinely requires them.
 
 ## 7. Change policy
 
