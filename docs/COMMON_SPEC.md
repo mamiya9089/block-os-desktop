@@ -21,7 +21,14 @@ Both editions should provide the same applications with the same core purpose an
 
 An application may use a different implementation on each edition. For example, a file manager may use browser file APIs on Web Edition and Linux filesystem APIs on Desktop Edition.
 
-## 4. Settings compatibility
+## 4. Application package formats
+
+- `.bapp` is Web Edition-only for now.
+- Desktop Edition must use Linux-compatible application packaging and installation rather than treating `.bapp` as its native package format.
+- The exact Linux package format or formats are not selected yet. Candidates may include distribution packages or portable/containerized Linux application formats; the final choice must follow the selected Linux base and app delivery design.
+- A shared app catalog or matching app experience does not imply a shared package file format.
+
+## 5. Settings compatibility
 
 Both editions should expose the same settings categories and equivalent options.
 
@@ -31,10 +38,10 @@ The underlying storage may differ:
 
 A setting that depends on unavailable platform capabilities must be represented clearly rather than silently behaving differently.
 
-## 5. Themes and visual assets
+## 6. Themes and visual assets
 
 Shared theme tokens and assets should be maintained in a platform-neutral format where practical. Each edition may adapt rendering details while preserving the same intended appearance.
 
-## 6. Change policy
+## 7. Change policy
 
 A user-facing change to a shared feature should be reviewed for both editions. If a feature cannot be supported on one edition, document the limitation and provide a consistent explanation in the UI.
