@@ -1,0 +1,3 @@
+# Temporary prototype session. Replace with the native block OS shell later.
+nm-applet &
+tint2 &
