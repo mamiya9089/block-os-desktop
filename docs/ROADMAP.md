@@ -1,0 +1,53 @@
+# block OS Desktop Development Roadmap
+
+This roadmap separates architecture, prototype, and release work. A phase is complete only after its acceptance checks pass.
+
+## Phase 0 — Product and architecture definition
+- [x] Establish that Desktop Edition must preserve the Web Edition's identity and user-facing experience.
+- [x] Define x86-64 as the first target architecture.
+- [x] Define local-first storage with online synchronization.
+- [x] Include b-ID, b-social, b-messenger, and b-search in the shared service scope.
+- [x] Define USB-based ISO installation as the intended distribution workflow.
+- [ ] Select Linux base distribution and system initialization approach.
+- [ ] Select desktop shell technology and graphics stack.
+- [ ] Decide filesystem layout, local database, and sync conflict policies.
+
+## Phase 1 — Minimal bootable foundation
+- [ ] Create reproducible build environment.
+- [ ] Build a minimal x86-64 live ISO.
+- [ ] Boot to a basic block OS-branded session.
+- [ ] Verify keyboard, display, storage, and network on test hardware.
+- [ ] Record actual idle RAM and installed disk usage.
+
+## Phase 2 — Block OS desktop shell
+- [ ] Implement the Web Edition-inspired desktop, taskbar, app launcher, and window behavior.
+- [ ] Add Light and Dark themes.
+- [ ] Integrate supplied wallpapers and boot splash assets.
+- [ ] Implement settings structure and local preferences.
+- [ ] Add local file manager and storage status.
+
+## Phase 3 — Applications and services
+- [ ] Implement shared app framework and application catalog.
+- [ ] Implement b-search.
+- [ ] Integrate b-ID.
+- [ ] Integrate b-social with local persistence and sync.
+- [ ] Integrate b-messenger with local persistence and sync.
+- [ ] Add notifications and offline state indicators.
+- [ ] Test Linux package installation and file associations.
+
+## Phase 4 — Installer and updates
+- [ ] Build USB-bootable installer ISO.
+- [ ] Install to internal SSD safely.
+- [ ] Implement manual update checks and user-confirmed installation.
+- [ ] Add integrity verification and recovery strategy.
+
+## Phase 5 — Release candidate
+- [ ] Test Acer low-spec target (4 GB RAM, planned 64 GB SSD; exact CPU unknown).
+- [ ] Test Intel Core i5-6500T desktop (other specifications unknown).
+- [ ] Test offline and reconnection synchronization.
+- [ ] Test storage pressure and update recovery.
+- [ ] Publish measured system requirements, checksums, and known issues.
+
+## Current status
+
+Only planning documents are present. No phase beyond architecture documentation should be considered implemented. Do not describe the project as bootable or ready to install until the ISO has been built and tested.
