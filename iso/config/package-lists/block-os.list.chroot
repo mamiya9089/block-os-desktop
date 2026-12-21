@@ -1,0 +1,42 @@
+# Core live system
+live-boot
+live-config
+linux-image-amd64
+systemd
+systemd-sysv
+dbus
+sudo
+ca-certificates
+curl
+wget
+less
+nano
+locales
+
+# Firmware for common PC networking and graphics hardware
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-misc-nonfree
+
+# Minimal graphical session (temporary prototype, not final block OS UI)
+xorg
+xinit
+openbox
+lightdm
+tint2
+pcmanfm
+network-manager
+network-manager-gnome
+dbus-x11
+
+# Japanese language and fonts
+fonts-noto-cjk
+fonts-noto-color-emoji
+fcitx5
+fcitx5-mozc
+
+# Basic diagnostics
+pciutils
+usbutils
+ lshw
