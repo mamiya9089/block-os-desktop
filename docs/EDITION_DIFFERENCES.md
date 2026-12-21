@@ -2,52 +2,53 @@
 
 ## 1. Principle
 
-The editions share the same user-facing specifications, but they do not share the same operating-system implementation.
+The editions share the same product identity and user-facing specifications. They differ in their platform integration and implementation.
 
 ## 2. Platform comparison
 
 | Area | Web Edition | Desktop Edition |
 |---|---|---|
 | Runtime | Browser | Linux |
-| UI technology | HTML, CSS, JavaScript | To be selected; native or web-based shell |
-| Files | Browser file APIs and permitted browser storage | Linux filesystem |
-| Applications | Web applications; `.bapp` packages (Web-only for now) | Linux applications and block OS apps; Linux-compatible package formats |
-| Settings storage | Browser-managed storage | System configuration and user settings |
+| UI | HTML, CSS, JavaScript | Block OS desktop shell; technology not yet selected |
+| Files | Browser file APIs and browser-managed storage | Local Linux filesystem |
+| User data | Browser storage and connected services | Local-first storage with service synchronization |
+| Applications | Web apps; `.bapp` packages (Web-only) | Block OS apps and Linux applications |
+| Settings | Browser-managed storage | Local user configuration and system settings |
 | Network | Browser networking APIs | Linux networking services |
 | Process management | Browser-managed | Linux process and service management |
-| Startup | Browser tab or installed PWA | Bootable system on supported PC hardware |
+| Startup | Browser tab or installed PWA | Bootable PC operating system |
+| Installation | Web deployment | Installer ISO written to USB, then installed to internal storage |
 | Permissions | Browser permission model | Linux user and system permission model |
 
-## 3. Shared versus platform-specific
+## 3. Shared across both editions
 
-### Shared
-
-- Appearance and interaction patterns
-- Application catalog and user-facing workflows
+- Product identity, visual design, and interaction patterns
+- Application names, catalog, and user-facing workflows
 - Settings categories and option semantics
-- Branding, icons, theme definitions, wallpapers, and shared visual assets
+- b-ID, b-social, b-messenger, and b-search service identities
+- Branding, icons, themes, wallpapers, and shared visual assets
 
-### Platform-specific
+## 4. Desktop-specific capabilities
 
-- Boot process and system services
-- Hardware and driver support
-- Filesystem access and permissions
-- Application packaging and execution (`.bapp` is Web Edition-only; Desktop Edition uses Linux-compatible formats)
-- Network configuration and process management
-- Persistence and platform permission handling
-- Asset packaging and display adaptation (Desktop Edition reuses Web Edition wallpapers and shared visual assets where practical)
+- Full local filesystem access under normal Linux permission rules
+- Local application installation and execution
+- Local storage for user files, settings, and supported service data
+- Offline access to locally available data
+- Synchronization with online services when connected
+- Boot, hardware, drivers, and system-level management
 
-## 4. Important compatibility rule
+## 5. Compatibility rule
 
-“Same” means equivalent user-visible design, options, and core behavior. It does not mean identical source code, identical storage, or identical low-level mechanisms.
+“Same” means equivalent user-visible design, names, options, and core behavior. It does not require identical source code or identical storage mechanisms.
 
-## 5. Open decisions
+Desktop Edition must not become a visually unrelated Linux desktop with only block OS branding applied.
 
-The following decisions remain open and must not be treated as finalized:
+## 6. Open technical decisions
 
-- Linux base distribution
+- Linux base distribution and system package set
 - Desktop shell implementation technology
-- Display server and window management approach
+- Display server and window management
+- Local database and synchronization implementation
 - Installer and live-ISO build system
-- Exact Linux application package format(s) for Desktop Edition
-- Exact hardware support targets
+- Final supported Linux application package formats
+- Hardware support and minimum requirements
