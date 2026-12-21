@@ -12,7 +12,8 @@ This roadmap separates architecture, prototype, and release work. A phase is com
 - [x] Select Debian 13 stable (Trixie) amd64 as the initial base.
 - [x] Select systemd, Debian live-build, Calamares (subject to safety review), and GRUB as initial platform components.
 - [x] Require installation to an internal SSD or HDD, with the installed system booting without the installer USB.
-- [ ] Validate the proposed Tauri 2 + WebKitGTK shell on the 4 GB RAM target.
+- [x] Set the Intel Core i5-6500T desktop as the first physical development and validation target.
+- [ ] Validate the proposed Tauri 2 + WebKitGTK shell on the i5-6500T target.
 - [ ] Finalize display server/session and filesystem/swap details.
 - [ ] Decide local database and sync conflict policies.
 
@@ -20,7 +21,7 @@ This roadmap separates architecture, prototype, and release work. A phase is com
 - [ ] Create a reproducible Debian live-build environment.
 - [ ] Build a minimal x86-64 live ISO that boots from USB.
 - [ ] Boot to a basic block OS-branded session.
-- [ ] Verify keyboard, display, storage, and network on test hardware.
+- [ ] Verify keyboard, display, storage, and network on the i5-6500T test machine.
 - [ ] Record actual idle RAM, ISO size, and installed disk usage.
 - [ ] Verify that the installer detects internal drives and clearly identifies the selected target.
 - [ ] Install to an internal SSD and boot successfully after removing the USB.
@@ -50,11 +51,11 @@ This roadmap separates architecture, prototype, and release work. A phase is com
 - [ ] Add integrity verification and recovery strategy.
 
 ## Phase 5 — Release candidate
-- [ ] Test Acer low-spec target (4 GB RAM, planned 64 GB SSD; exact CPU unknown).
-- [ ] Test Intel Core i5-6500T desktop (other specifications unknown).
+- [ ] Complete primary testing on the Intel Core i5-6500T desktop (RAM, storage, and graphics details to be recorded).
 - [ ] Test offline and reconnection synchronization.
 - [ ] Test storage pressure and update recovery.
 - [ ] Publish measured system requirements, checksums, and known issues.
+- [ ] Consider a separate low-spec compatibility pass after the primary target is stable.
 
 ## Current status
 
