@@ -13,10 +13,20 @@ less
 nano
 locales
 
-# Firmware for common PC networking and graphics hardware
+# Wi-Fi/network management and authentication
+network-manager
+network-manager-gnome
+wpasupplicant
+wireless-regdb
+iw
+rfkill
+
+# Firmware for common Intel, Realtek, Broadcom, and Qualcomm/Atheros adapters
 firmware-linux
 firmware-iwlwifi
 firmware-realtek
+firmware-brcm80211
+firmware-atheros
 firmware-misc-nonfree
 
 # Minimal graphical session (temporary prototype, not final block OS UI)
@@ -26,8 +36,6 @@ openbox
 lightdm
 tint2
 pcmanfm
-network-manager
-network-manager-gnome
 dbus-x11
 
 # Japanese language and fonts
