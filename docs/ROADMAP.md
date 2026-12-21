@@ -8,16 +8,21 @@ This roadmap separates architecture, prototype, and release work. A phase is com
 - [x] Define local-first storage with online synchronization.
 - [x] Include b-ID, b-social, b-messenger, and b-search in the shared service scope.
 - [x] Define USB-based ISO installation as the intended distribution workflow.
-- [ ] Select Linux base distribution and system initialization approach.
+- [x] Choose a minimal Linux distribution/base approach rather than building every userspace component from source.
+- [x] Require installation to an internal SSD or HDD, with the installed system booting without the installer USB.
+- [ ] Select the exact Linux base distribution and system initialization approach.
 - [ ] Select desktop shell technology and graphics stack.
 - [ ] Decide filesystem layout, local database, and sync conflict policies.
 
 ## Phase 1 — Minimal bootable foundation
-- [ ] Create reproducible build environment.
-- [ ] Build a minimal x86-64 live ISO.
+- [ ] Create a reproducible x86-64 build environment.
+- [ ] Build a minimal live ISO that boots from USB.
 - [ ] Boot to a basic block OS-branded session.
 - [ ] Verify keyboard, display, storage, and network on test hardware.
 - [ ] Record actual idle RAM and installed disk usage.
+- [ ] Verify that the installer detects internal drives and clearly identifies the selected target.
+- [ ] Install to an internal SSD and boot successfully after removing the USB.
+- [ ] Verify that user data persists across shutdown and reboot.
 
 ## Phase 2 — Block OS desktop shell
 - [ ] Implement the Web Edition-inspired desktop, taskbar, app launcher, and window behavior.
@@ -37,7 +42,7 @@ This roadmap separates architecture, prototype, and release work. A phase is com
 
 ## Phase 4 — Installer and updates
 - [ ] Build USB-bootable installer ISO.
-- [ ] Install to internal SSD safely.
+- [ ] Install to internal SSD safely, with explicit confirmation before any destructive disk operation.
 - [ ] Implement manual update checks and user-confirmed installation.
 - [ ] Add integrity verification and recovery strategy.
 
