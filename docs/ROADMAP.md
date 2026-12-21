@@ -9,23 +9,26 @@ This roadmap separates architecture, prototype, and release work. A phase is com
 - [x] Include b-ID, b-social, b-messenger, and b-search in the shared service scope.
 - [x] Define USB-based ISO installation as the intended distribution workflow.
 - [x] Choose a minimal Linux distribution/base approach rather than building every userspace component from source.
+- [x] Select Debian 13 stable (Trixie) amd64 as the initial base.
+- [x] Select systemd, Debian live-build, Calamares (subject to safety review), and GRUB as initial platform components.
 - [x] Require installation to an internal SSD or HDD, with the installed system booting without the installer USB.
-- [ ] Select the exact Linux base distribution and system initialization approach.
-- [ ] Select desktop shell technology and graphics stack.
-- [ ] Decide filesystem layout, local database, and sync conflict policies.
+- [ ] Validate the proposed Tauri 2 + WebKitGTK shell on the 4 GB RAM target.
+- [ ] Finalize display server/session and filesystem/swap details.
+- [ ] Decide local database and sync conflict policies.
 
 ## Phase 1 — Minimal bootable foundation
-- [ ] Create a reproducible x86-64 build environment.
-- [ ] Build a minimal live ISO that boots from USB.
+- [ ] Create a reproducible Debian live-build environment.
+- [ ] Build a minimal x86-64 live ISO that boots from USB.
 - [ ] Boot to a basic block OS-branded session.
 - [ ] Verify keyboard, display, storage, and network on test hardware.
-- [ ] Record actual idle RAM and installed disk usage.
+- [ ] Record actual idle RAM, ISO size, and installed disk usage.
 - [ ] Verify that the installer detects internal drives and clearly identifies the selected target.
 - [ ] Install to an internal SSD and boot successfully after removing the USB.
 - [ ] Verify that user data persists across shutdown and reboot.
 
 ## Phase 2 — Block OS desktop shell
-- [ ] Implement the Web Edition-inspired desktop, taskbar, app launcher, and window behavior.
+- [ ] Prototype the Web Edition-inspired desktop, taskbar, app launcher, and window behavior.
+- [ ] Validate HTML/CSS/JavaScript reuse in the native shell.
 - [ ] Add Light and Dark themes.
 - [ ] Integrate supplied wallpapers and boot splash assets.
 - [ ] Implement settings structure and local preferences.
