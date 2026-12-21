@@ -48,7 +48,7 @@ This includes:
 - Logos, icons, and shared illustrations
 - Theme definitions, colors, and visual tokens
 
-The Web Edition assets are the preferred source of truth. Keep one canonical copy where practical and package or convert assets for Desktop Edition as part of its build. Desktop Edition may adapt image sizing, cropping, scaling, or file formats for different screen sizes and display systems, but should preserve the original appearance. New Desktop-only assets should be created only when a platform feature genuinely requires them.
+The Web Edition assets are the preferred source of truth. The two wallpapers supplied for this project are designated as the Light-mode wallpaper and Dark-mode wallpaper, respectively. Keep one canonical copy where practical and package or convert assets for Desktop Edition as part of its build. Desktop Edition may adapt image sizing, cropping, scaling, or file formats for different screen sizes and display systems, but should preserve the original appearance. New Desktop-only assets should be created only when a platform feature genuinely requires them.
 
 ## 7. Change policy
 
