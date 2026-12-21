@@ -2,30 +2,75 @@
 
 Linux-based desktop edition of the block OS project.
 
-## Project direction
+## Project principle
 
-block OS Desktop is developed as a separate edition from block OS Web Edition. Both editions share the same user-facing design and product specifications, while using platform-specific implementations underneath.
+**block OS Desktop is the desktop edition of the same block OS product, not a separate redesign.** It must preserve the Web Edition's visual identity, app names, settings structure, core workflows, and recognizable behavior. Platform-specific internals may differ, but features should remain equivalent wherever practical.
 
-## Shared specifications
+## Core direction
 
-- Same desktop visual design and interaction model
-- Same application names, core features, and user-facing behavior
-- Same settings categories, options, and workflows
-- Shared branding, icons, theme definitions, wallpapers, and visual assets (reuse the Web Edition assets wherever practical)
+- Target architecture: x86-64 for the first release.
+- Distribution: a dedicated, bootable installer ISO.
+- Installation: write the ISO to a USB drive, boot from it, and install to an internal drive.
+- Live USB: planned, so hardware can be tested before installation.
+- UI: a block OS-specific desktop shell; do not substitute an unrelated desktop environment as the final user experience.
+- Lightweight operation is a priority, including support goals for low-memory PCs.
+- The Linux base distribution and exact shell technology remain open decisions. Debian with a lightweight base is a candidate, not yet a final decision.
 
-## Edition-specific implementations
+## Shared experience with Web Edition
 
-- Web Edition: HTML, CSS, JavaScript, and browser APIs
-- Desktop Edition: Linux system services, native filesystem access, desktop application integration, and Linux-compatible app packages
+- Same desktop layout, taskbar, window behavior, application names, and core workflows.
+- Same settings categories and equivalent options.
+- Same branding, logos, icons, themes, and Light/Dark wallpapers.
+- Reuse supplied Web Edition visual assets wherever practical.
+- The supplied black-and-white block OS logo graphic is the designated boot splash; preserve the artwork and aspect ratio.
 
-The `.bapp` format is reserved for Web Edition for now. Desktop Edition will use Linux-compatible application package formats; the exact format is still an open architecture decision.
+## Desktop-specific capabilities
 
-The Desktop Edition should reuse the Web Edition's existing wallpapers and visual assets wherever practical. Image scaling, cropping, and packaging may be adapted for Linux displays, but the visual design should remain consistent.
+- Native filesystem access and local user files.
+- Local installation and management of Linux applications.
+- Local storage for app data, downloads, photos, videos, settings, and service caches.
+- Local-first data for b-social and b-messenger, with synchronization to shared online services when connected.
+- b-search with web search and URL navigation.
+- User-controlled updates; never silently install or reboot.
 
-The shared specification does not require the internal code or storage mechanisms to be identical.
+## Services
+
+The following services are part of the shared block OS ecosystem:
+
+- **b-ID** — shared account and authentication.
+- **b-social** — posts, videos, profiles, and channels.
+- **b-messenger** — messaging, call-related features, and notifications.
+- **b-search** — web search, URL navigation, and search history.
+
+Web Edition and Desktop Edition should use the same service identities and compatible server-side data contracts. Desktop Edition additionally keeps supported user data on the local device and synchronizes it according to the relevant service rules.
+
+Firebase is the current backend candidate based on the existing project. The exact service architecture, sync conflict rules, and any additional real-time communication/search infrastructure must be verified before implementation.
+
+## Application formats
+
+- `.bapp` remains Web Edition-only for now.
+- Desktop Edition targets Linux-native formats such as DEB, RPM, AppImage, Flatpak, and other formats documented in [Linux Format Support](docs/LINUX_FORMAT_SUPPORT.md).
+- The supported formats must be tested against the selected Linux base before release.
+
+## Development test hardware
+
+Known candidate systems:
+- Acer PC: 4 GB RAM, planned 64 GB SSD replacement; exact CPU and other hardware are not yet confirmed.
+- Desktop PC: Intel Core i5-6500T; memory, storage, and graphics details are not yet confirmed.
+
+The Acer is a low-spec compatibility target. The i5-6500T desktop is an alternate development and test machine.
 
 ## Current status
 
-Planning and architecture stage. No bootable image or desktop implementation is available yet.
+**Early architecture and specification stage.** This repository is not yet a bootable OS. No installer ISO, finished desktop shell, or production service integration is available yet.
 
-See [Common Specification](docs/COMMON_SPEC.md) and [Edition Differences](docs/EDITION_DIFFERENCES.md).
+## Documentation
+
+- [Common Specification](docs/COMMON_SPEC.md)
+- [Edition Differences](docs/EDITION_DIFFERENCES.md)
+- [Local Storage and Sync Specification](docs/STORAGE_SPEC.md)
+- [Shared Services Specification](docs/SERVICES_SPEC.md)
+- [ISO and Installation Specification](docs/INSTALLATION_SPEC.md)
+- [Development Roadmap](docs/ROADMAP.md)
+- [Update Specification](docs/UPDATE_SPEC.md)
+- [Linux Format Support](docs/LINUX_FORMAT_SUPPORT.md)
