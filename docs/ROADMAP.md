@@ -58,4 +58,11 @@ This roadmap separates architecture, prototype, and release work. A phase is com
 
 ## Current status
 
-Only planning documents are present. No phase beyond architecture documentation should be considered implemented. Do not describe the project as bootable or ready to install until the ISO has been built and tested.
+- [x] Import the current Web Edition 2.1.1 UI as the Desktop Edition's local UI baseline.
+- [x] Preserve its desktop/home screen, taskbar, Start menu, window controls, included apps, themes, file manager, search, lock screen, and notification UI.
+- [x] Add a manual GitHub Releases version check to Settings.
+- [ ] Connect the local UI bundle to the Linux WebKit/native shell.
+- [ ] Implement signed, user-confirmed installation of OS updates through the native package/update layer.
+- [ ] Build and test the ISO.
+
+The UI bundle is implemented in `desktop/ui/index.html`, but it is not yet connected to the live ISO session. The update checker currently detects and links to a newer GitHub Release; it does not install updates. The ISO has not been built or hardware-tested.
