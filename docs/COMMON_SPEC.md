@@ -2,63 +2,70 @@
 
 ## 1. Purpose
 
-This document defines the user-facing features that must remain consistent between block OS Web Edition and block OS Desktop.
+This document defines the user-facing experience that must remain consistent between block OS Web Edition and block OS Desktop.
 
-## 2. Shared user experience
+## 2. Non-negotiable product rule
 
-The following elements are shared:
+block OS Desktop is not a separate product redesign. It is the Linux desktop edition of the same block OS.
 
+The Desktop Edition must preserve the Web Edition's:
 - Desktop layout and visual hierarchy
 - Taskbar appearance and core behavior
 - Window controls and basic window interactions
-- Application names, icons, and user-facing workflows
-- Settings categories, option names, and control behavior
+- Application names, icons, and recognizable workflows
+- Settings categories, option names, and equivalent behavior
 - Branding, logos, iconography, and theme definitions
+- Light and Dark appearance modes
 
-## 3. Application compatibility at the specification level
+Do not remove or redesign shared features merely to make the Linux implementation easier. If a platform limitation genuinely prevents equivalent behavior, document it and explain it clearly in the UI.
 
-Both editions should provide the same applications with the same core purpose and recognizable workflows.
+## 3. Shared applications and services
 
-An application may use a different implementation on each edition. For example, a file manager may use browser file APIs on Web Edition and Linux filesystem APIs on Desktop Edition.
+Both editions should provide the same block OS service identities and equivalent core workflows:
+- b-ID
+- b-social
+- b-messenger
+- b-search
 
-## 4. Application package formats
+Other Web Edition applications should also be carried over according to the shared app catalog. The implementation may be native, web-based, or hybrid on Desktop Edition, but the user-facing experience should remain recognizable.
+
+## 4. Platform-specific implementation
+
+An application may use different low-level mechanisms on each edition. For example:
+- Web Edition may use browser storage and browser file APIs.
+- Desktop Edition may use the local filesystem, Linux services, and native application integration.
+
+Equivalent user-facing behavior is the goal; identical source code is not required.
+
+## 5. Application package formats
 
 - `.bapp` is Web Edition-only for now.
-- Desktop Edition must use Linux-compatible application packaging and installation rather than treating `.bapp` as its native package format.
-- The exact Linux package format or formats are not selected yet. Candidates may include distribution packages or portable/containerized Linux application formats; the final choice must follow the selected Linux base and app delivery design.
-- A shared app catalog or matching app experience does not imply a shared package file format.
-
-## 5. Settings compatibility
-
-Both editions should expose the same settings categories and equivalent options.
-
-The underlying storage may differ:
-- Web Edition may use browser storage and browser permissions.
-- Desktop Edition may use system configuration files and Linux services.
-
-A setting that depends on unavailable platform capabilities must be represented clearly rather than silently behaving differently.
+- Desktop Edition must use Linux-compatible application packaging and installation.
+- The exact supported formats depend on the selected Linux base and must be tested before release.
 
 ## 6. Themes and visual assets
 
-The Desktop Edition should reuse the existing Web Edition visual assets wherever practical, rather than creating duplicate replacements.
-
-This includes:
+Desktop Edition should reuse the existing Web Edition assets wherever practical:
 - Default and selectable wallpapers
-- Background images and other decorative graphics
+- Backgrounds and decorative graphics
 - Logos, icons, and shared illustrations
 - Theme definitions, colors, and visual tokens
 
-The Web Edition assets are the preferred source of truth. The two wallpapers supplied for this project are designated as the Light-mode wallpaper and Dark-mode wallpaper, respectively. Keep one canonical copy where practical and package or convert assets for Desktop Edition as part of its build. Desktop Edition may adapt image sizing, cropping, scaling, or file formats for different screen sizes and display systems, but should preserve the original appearance. New Desktop-only assets should be created only when a platform feature genuinely requires them.
+The Web Edition assets are the preferred source of truth. The two wallpapers supplied for this project are designated Light-mode and Dark-mode wallpapers, respectively. The user-provided black startup graphic with the white block OS logo and wordmark is the designated boot splash.
 
-## 7. Startup screen
+Preserve supplied artwork. Scaling, cropping, packaging, and format conversion may be adapted for different displays, but do not redraw or replace the artwork without approval. The actual image files still need to be added to the repository before they can be included in a build.
 
-The user-provided black startup graphic featuring the white block OS logo and wordmark is the designated boot splash visual for Desktop Edition.
+## 7. Local-first desktop behavior
 
-- Display it during system startup.
-- Preserve the logo and wordmark proportions; do not redraw or replace the supplied artwork with a text approximation.
-- Scale it cleanly for supported display resolutions while keeping it centered on a black background.
-- The startup screen is separate from the Light and Dark desktop wallpapers.
+Desktop Edition is a real installed desktop OS, not a browser-only environment:
+- User files and downloads are stored on the computer.
+- Installed applications reside on local storage.
+- App settings and supported service data are stored locally.
+- Online services synchronize with their servers when connected.
+- Local files remain accessible without an internet connection.
+
+See [Storage Specification](STORAGE_SPEC.md) and [Services Specification](SERVICES_SPEC.md).
 
 ## 8. Change policy
 
-A user-facing change to a shared feature should be reviewed for both editions. If a feature cannot be supported on one edition, document the limitation and provide a consistent explanation in the UI.
+A user-facing change to a shared feature must be reviewed against both editions. Maintain consistent names, terminology, icons, and workflows.
