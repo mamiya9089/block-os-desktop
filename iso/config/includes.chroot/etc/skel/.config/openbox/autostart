@@ -1,3 +1,6 @@
-# Temporary prototype session. Replace with the native block OS shell later.
+# block OS Desktop installer session.
+# The complete installer and target system are embedded in the ISO; no network is
+# required for a normal installation.
 nm-applet &
 tint2 &
+(sleep 3; calamares) >>"$HOME/calamares-session.log" 2>&1 &
