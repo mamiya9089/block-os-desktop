@@ -20,7 +20,7 @@ lb config \
   --architectures amd64 \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
-  --debian-installer false \
+  --debian-installer live \
   --bootappend-live "boot=live components username=blockos hostname=block-os locales=ja_JP.UTF-8 keyboard-layouts=jp" \
   --iso-application "block OS Desktop" \
   --iso-publisher "block OS Project" \
