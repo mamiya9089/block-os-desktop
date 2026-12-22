@@ -29,6 +29,10 @@ firmware-brcm80211
 firmware-atheros
 firmware-misc-nonfree
 
+# Graphical installer and minimal session
+calamares
+calamares-settings-debian
+
 # Minimal graphical session (temporary prototype, not final block OS UI)
 xorg
 xinit
