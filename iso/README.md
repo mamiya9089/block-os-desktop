@@ -1,51 +1,27 @@
-# First block OS Desktop Live ISO prototype
+# block OS Desktop ISO
 
-This directory contains the first reproducible Debian Live build scaffold for block OS Desktop.
+This repository contains the experimental ISO build configuration for block OS Desktop, based on Debian 13 (Trixie) amd64.
 
-> Status: build configuration only. The ISO has not yet been built or hardware-tested. This prototype is a minimal graphical live session, not the finished block OS desktop and not yet an SSD installer.
+## Build
 
-## Build host
-
-Use a Debian 13 (Trixie) amd64 machine or VM with internet access and at least:
-- 2 CPU cores
-- 4 GB RAM (8 GB recommended for building)
-- 25 GB free working space
-
-Install the build tools:
+The ISO can be built in a Debian 13 environment:
 
 ```sh
 sudo apt update
-sudo apt install --yes live-build debootstrap squashfs-tools xorriso
-```
-
-## Configure and build
-
-From the repository root:
-
-```sh
+sudo apt install --yes live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools isolinux syslinux-common
 cd iso
 sudo bash ./configure.sh
 sudo bash ./build.sh
 ```
 
-The resulting hybrid ISO is created in the `iso/` working directory. The exact filename is printed by the build script.
+A GitHub Actions workflow also builds the ISO when files under `iso/` change, or when manually started from the Actions tab. The resulting ISO and `SHA256SUMS` are uploaded as a workflow artifact.
 
-To remove generated build output before a clean rebuild:
+## Installer design
 
-```sh
-sudo lb clean --purge
-```
+The USB is intended to boot directly into a graphical installer session. Calamares is launched automatically, and the ISO is designed to contain the base system and packages needed for an offline installation to a user-selected SSD or HDD.
 
-This removes generated build artifacts in this directory. Keep any ISO you want to preserve somewhere outside `iso/` first.
+See [docs/INSTALLER_DESIGN.md](../docs/INSTALLER_DESIGN.md) for disk selection, offline installation, and safety requirements.
 
-## Test order
+## Important status
 
-1. Boot the ISO in a virtual machine using UEFI.
-2. Confirm the live desktop, Japanese keyboard/font rendering, network, and storage detection.
-3. Test USB boot on a spare PC.
-4. Record ISO size and idle RAM use.
-5. Do not install to a disk yet: the installer is not included in this first prototype.
-
-## Safety
-
-The first prototype is a live environment only. It does not automatically partition or format internal disks. Do not add an installer or disk-writing automation until the target-disk selection and destructive-operation confirmation requirements in `docs/INSTALLATION_SPEC.md` and `docs/SSD_INSTALLATION_REQUIREMENTS.md` have been implemented and tested.
+This is an experimental build, **not a tested release**. A successful CI build only proves that an ISO file was produced. It does not prove that the installer boots, that every package is available offline, or that installation works on the Acer. Do not erase or install to the target SSD until the ISO has been tested in a virtual machine and then on the target PC with a spare or backed-up disk.
