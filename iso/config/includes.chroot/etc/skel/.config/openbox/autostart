@@ -5,5 +5,6 @@ tint2 &
 if [ -d /run/live/medium ] || grep -q 'boot=live' /proc/cmdline; then
   (sleep 3; calamares) >>"$HOME/calamares-session.log" 2>&1 &
 else
-  (sleep 2; chromium --no-first-run --disable-session-crashed-bubble --disable-infobars --kiosk file:///opt/block-os/ui/index.html) >>"$HOME/block-os-session.log" 2>&1 &
+  (python3 /usr/local/bin/block-os-local-server >>"$HOME/block-os-local-server.log" 2>&1 &)
+  (sleep 2; chromium --no-first-run --disable-session-crashed-bubble --disable-infobars --kiosk http://127.0.0.1:8765/) >>"$HOME/block-os-session.log" 2>&1 &
 fi
