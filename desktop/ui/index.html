@@ -55,6 +55,12 @@
 .g2048-cell[data-value="2"]{background:#eee4da}.g2048-cell[data-value="4"]{background:#ede0c8}.g2048-cell[data-value="8"]{background:#f2b179;color:#fff}.g2048-cell[data-value="16"]{background:#f59563;color:#fff}.g2048-cell[data-value="32"]{background:#f67c5f;color:#fff}.g2048-cell[data-value="64"]{background:#f65e3b;color:#fff}.g2048-cell[data-value="128"],.g2048-cell[data-value="256"],.g2048-cell[data-value="512"],.g2048-cell[data-value="1024"],.g2048-cell[data-value="2048"]{background:#edcf72;color:#fff;font-size:clamp(15px,4vw,25px)}
 @media(max-width:600px){#lock-clock{top:24vh}#lock-date{top:calc(24vh + clamp(68px,13vw,130px))}}
 
+
+/* Global theme text contrast: prevent component-local dark text in dark mode. */
+body:not(.theme-light) :where(*){color:#f4f5f7!important}
+body.theme-light :where(*){color:#17191d!important}
+body:not(.theme-light) :where(input,textarea)::placeholder{color:#a9afba!important;opacity:1}
+body.theme-light :where(input,textarea)::placeholder{color:#555d68!important;opacity:1}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
