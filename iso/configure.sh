@@ -20,6 +20,8 @@ lb config \
   --architectures amd64 \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
+  --mirror-binary-security "http://security.debian.org/debian-security" \
+  --mirror-chroot-security "http://security.debian.org/debian-security" \
   --debian-installer live \
   --bootappend-live "boot=live components username=blockos hostname=block-os locales=ja_JP.UTF-8 keyboard-layouts=jp" \
   --iso-application "block OS Desktop" \
