@@ -6,6 +6,9 @@ systemd
 systemd-sysv
 dbus
 sudo
+pkexec
+policykit-1
+python3
 ca-certificates
 curl
 wget
