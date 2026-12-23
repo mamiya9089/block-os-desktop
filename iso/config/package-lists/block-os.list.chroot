@@ -7,7 +7,8 @@ systemd-sysv
 dbus
 sudo
 pkexec
-policykit-1
+polkitd
+mate-polkit
 python3
 ca-certificates
 curl
