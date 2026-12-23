@@ -25,3 +25,6 @@ See [docs/INSTALLER_DESIGN.md](../docs/INSTALLER_DESIGN.md) for disk selection, 
 ## Important status
 
 This is an experimental build, **not a tested release**. A successful CI build only proves that an ISO file was produced. It does not prove that the installer boots, that every package is available offline, or that installation works on the Acer. Do not erase or install to the target SSD until the ISO has been tested in a virtual machine and then on the target PC with a spare or backed-up disk.
+
+
+The hosted build runs on the Ubuntu runner directly (not inside a nested container), because live-build needs mount privileges for its chroot stages.
