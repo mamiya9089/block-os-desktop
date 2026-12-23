@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+"""Narrow, polkit-authorized DEB installer."""
+import os,sys,subprocess
+def fail(s): print(s,file=sys.stderr);raise SystemExit(1)
+if os.geteuid()!=0: fail("管理者権限が必要です")
+if len(sys.argv)!=3 or sys.argv[1]!="install": fail("未対応の操作です")
+p=os.path.realpath(sys.argv[2])
+if not p.endswith(".deb") or not p.startswith("/home/") or "/.local/share/block-os/packages/" not in p or not os.path.isfile(p): fail("許可されていないDEBファイルです")
+q=subprocess.run(["dpkg-deb","--field",p,"Package"],capture_output=True,text=True)
+if q.returncode or not q.stdout.strip(): fail("DEBパッケージ情報を確認できません")
+# APT resolves dependencies and reports missing packages; no automatic removal is requested.
+raise SystemExit(subprocess.call(["apt-get","install","-y",p]))
