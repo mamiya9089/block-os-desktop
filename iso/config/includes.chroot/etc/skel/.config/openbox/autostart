@@ -1,6 +1,6 @@
 # block OS Desktop session selector
 # The live USB opens the installer; an installed system opens the local block OS UI.
-nm-applet &
+nm-applet &\nmate-polkit &
 tint2 &
 if [ -d /run/live/medium ] || grep -q 'boot=live' /proc/cmdline; then
   (sleep 3; calamares) >>"$HOME/calamares-session.log" 2>&1 &
