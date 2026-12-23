@@ -16,12 +16,16 @@ command -v lb >/dev/null 2>&1 || {
 
 chmod 0755 config/includes.chroot/usr/local/bin/block-os-local-server config/includes.chroot/usr/local/libexec/block-os-package-helper
 
+# live-build on Ubuntu 24.04 still generates the obsolete trixie/updates
+# security suite. Disable its generated entry and provide Debian 13's
+# current trixie-security suite explicitly via config/archives.
 lb config \
   --mode debian \
   --distribution trixie \
   --architectures amd64 \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
+  --security false \
   --debian-installer live \
   --bootappend-live "boot=live components username=blockos hostname=block-os locales=ja_JP.UTF-8 keyboard-layouts=jp" \
   --iso-application "block OS Desktop" \
