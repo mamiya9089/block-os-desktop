@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+if [ -d /run/live/medium ] || grep -q 'boot=live' /proc/cmdline; then
+  exec calamares
+fi
+exec chromium --no-first-run --disable-session-crashed-bubble --disable-infobars --kiosk file:///opt/block-os/ui/index.html
