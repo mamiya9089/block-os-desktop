@@ -30,7 +30,7 @@ class Handler(SimpleHTTPRequestHandler):
    PKG_DIR.mkdir(parents=True,exist_ok=True);target=PKG_DIR/name
    if target.exists(): return self.send_json(409,{"error":"同じ名前のファイルが既にあります"})
    data=self.rfile.read(size)
-   if len(data)!=size or not data.startswith(b"!<arch>\\n"): return self.send_json(400,{"error":"有効なDEBパッケージではありません"})
+   if len(data)!=size or not data.startswith(b"!<arch>\n"): return self.send_json(400,{"error":"有効なDEBパッケージではありません"})
    target.write_bytes(data);os.chmod(target,0o600);return self.send_json(201,{"ok":True,"file":name})
   if u.path=="/api/install":
    try:
