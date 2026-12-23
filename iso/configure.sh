@@ -14,6 +14,8 @@ command -v lb >/dev/null 2>&1 || {
   exit 1
 }
 
+chmod 0755 config/includes.chroot/usr/local/bin/block-os-local-server config/includes.chroot/usr/local/libexec/block-os-package-helper
+
 lb config \
   --mode debian \
   --distribution trixie \
