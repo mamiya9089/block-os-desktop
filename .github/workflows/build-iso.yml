@@ -13,27 +13,25 @@ permissions:
 
 jobs:
   build-iso:
-    runs-on: ubuntu-latest
-    container:
-      image: debian:trixie
+    runs-on: ubuntu-24.04
     steps:
       - name: Install ISO build dependencies
         run: |
-          apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             ca-certificates git live-build debootstrap squashfs-tools xorriso \
             grub-pc-bin grub-efi-amd64-bin mtools dosfstools isolinux syslinux-common
       - name: Check out source
         uses: actions/checkout@v4
       - name: Configure ISO
         working-directory: iso
-        run: bash ./configure.sh
+        run: sudo bash ./configure.sh
       - name: Build ISO
         working-directory: iso
-        run: bash ./build.sh
+        run: sudo bash ./build.sh
       - name: Generate checksums
         working-directory: iso
-        run: sha256sum *.iso > SHA256SUMS
+        run: sudo sha256sum *.iso | sudo tee SHA256SUMS
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
