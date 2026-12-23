@@ -29,9 +29,10 @@ firmware-brcm80211
 firmware-atheros
 firmware-misc-nonfree
 
-# Graphical installer and minimal session
+# Graphical installer and block OS desktop runtime
 calamares
 calamares-settings-debian
+chromium
 
 # Minimal graphical session (temporary prototype, not final block OS UI)
 xorg
