@@ -37,10 +37,13 @@ fi
 # live-build on Ubuntu 24.04 still generates the obsolete trixie/updates
 # security suite. Disable its generated entry and provide Debian 13's
 # current trixie-security suite explicitly via config/archives.
+# Explicitly select the systemd backend so live-build does not generate
+# live-config-sysvinit alongside systemd-sysv.
 lb config \
   --mode debian \
   --distribution trixie \
   --architectures amd64 \
+  --initsystem systemd \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
   --security false \
