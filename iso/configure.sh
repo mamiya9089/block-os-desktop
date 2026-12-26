@@ -16,21 +16,25 @@ command -v lb >/dev/null 2>&1 || {
 
 chmod 0755 config/includes.chroot/usr/local/bin/block-os-local-server config/includes.chroot/usr/local/libexec/block-os-package-helper
 
-# Ubuntu's packaged live-build currently looks for Contents-amd64.gz at the
-# distribution root, while Debian publishes it under each component (main/).
-# Patch both parent and target mirror paths before lb build.
-LIVE_BUILD_LINUX_IMAGE="/usr/lib/live/build/lb_chroot_linux-image"
-if [[ -f "$LIVE_BUILD_LINUX_IMAGE" ]]; then
+# Ubuntu's packaged live-build may request Contents-amd64.gz from the
+# distribution root. Debian publishes that index under each component.
+# Patch every live-build helper that contains this URL, not just the
+# linux-image helper (the same lookup can run during the binary stage).
+LIVE_BUILD_DIR="/usr/lib/live/build"
+if [[ ! -d "$LIVE_BUILD_DIR" ]]; then
+  echo "live-build helper directory not found: $LIVE_BUILD_DIR" >&2
+  exit 1
+fi
+
+while IFS= read -r -d '' helper; do
   sed -i \
-    -e 's#${LB_PARENT_MIRROR_CHROOT}/dists/${LB_PARENT_DISTRIBUTION}/Contents-${LB_ARCHITECTURES}.gz#${LB_PARENT_MIRROR_CHROOT}/dists/${LB_PARENT_DISTRIBUTION}/main/Contents-${LB_ARCHITECTURES}.gz#g' \
-    -e 's#${LB_MIRROR_CHROOT}/dists/${LB_DISTRIBUTION}/Contents-${LB_ARCHITECTURES}.gz#${LB_MIRROR_CHROOT}/dists/${LB_DISTRIBUTION}/main/Contents-${LB_ARCHITECTURES}.gz#g' \
-    "$LIVE_BUILD_LINUX_IMAGE"
-  if grep -Fq '/dists/${LB_PARENT_DISTRIBUTION}/Contents-${LB_ARCHITECTURES}.gz' "$LIVE_BUILD_LINUX_IMAGE"; then
-    echo "Could not patch live-build Contents index path." >&2
-    exit 1
-  fi
-else
-  echo "live-build helper not found: $LIVE_BUILD_LINUX_IMAGE" >&2
+    -e 's#\${LB_PARENT_DISTRIBUTION}/Contents-#\${LB_PARENT_DISTRIBUTION}/main/Contents-#g' \
+    -e 's#\${LB_DISTRIBUTION}/Contents-#\${LB_DISTRIBUTION}/main/Contents-#g' \
+    "$helper"
+done < <(grep -RIlZ 'Contents-\${LB_ARCHITECTURES}.gz' "$LIVE_BUILD_DIR" || true)
+
+if grep -RIlE '/dists/\${(LB_PARENT_)?DISTRIBUTION}/Contents-\${LB_ARCHITECTURES}.gz' "$LIVE_BUILD_DIR"; then
+  echo "Could not patch all live-build Contents index paths." >&2
   exit 1
 fi
 
