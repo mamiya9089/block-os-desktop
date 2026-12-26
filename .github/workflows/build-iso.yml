@@ -7,6 +7,11 @@ on:
     paths:
       - "iso/**"
       - ".github/workflows/build-iso.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "iso/**"
+      - ".github/workflows/build-iso.yml"
 
 permissions:
   contents: read
