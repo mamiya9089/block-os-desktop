@@ -16,6 +16,7 @@ class Handler(SimpleHTTPRequestHandler):
   apps=[]
   for path in glob.glob("/usr/share/applications/*.desktop")+glob.glob(str(Path.home()/".local/share/applications/*.desktop")):
    cp=configparser.ConfigParser(interpolation=None,strict=False)
+   cp.optionxform = str  # Preserve Desktop Entry keys such as Name, Exec, and Icon.
    try: cp.read(path,encoding="utf-8"); sec=cp["Desktop Entry"]
    except Exception: continue
    if sec.get("Type","Application")!="Application" or sec.get("Hidden","false").lower()=="true" or sec.get("NoDisplay","false").lower()=="true": continue
