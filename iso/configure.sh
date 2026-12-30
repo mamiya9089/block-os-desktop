@@ -28,21 +28,23 @@ fi
 
 while IFS= read -r -d '' helper; do
   sed -i \
-    -e 's#\${LB_PARENT_DISTRIBUTION}/Contents-#\${LB_PARENT_DISTRIBUTION}/main/Contents-#g' \
-    -e 's#\${LB_DISTRIBUTION}/Contents-#\${LB_DISTRIBUTION}/main/Contents-#g' \
+    -e 's#${LB_PARENT_DISTRIBUTION}/Contents-#${LB_PARENT_DISTRIBUTION}/main/Contents-#g' \
+    -e 's#${LB_DISTRIBUTION}/Contents-#${LB_DISTRIBUTION}/main/Contents-#g' \
     "$helper"
-done < <(grep -RIlZ 'Contents-\${LB_ARCHITECTURES}.gz' "$LIVE_BUILD_DIR" || true)
+done < <(grep -RIlZ 'Contents-${LB_ARCHITECTURES}.gz' "$LIVE_BUILD_DIR" || true)
 
-if grep -RIlE '/dists/\${(LB_PARENT_)?DISTRIBUTION}/Contents-\${LB_ARCHITECTURES}.gz' "$LIVE_BUILD_DIR"; then
+if grep -RIlE '/dists/${(LB_PARENT_)?DISTRIBUTION}/Contents-${LB_ARCHITECTURES}.gz' "$LIVE_BUILD_DIR"; then
   echo "Could not patch all live-build Contents index paths." >&2
   exit 1
 fi
 
-# live-build on Ubuntu 24.04 still generates the obsolete trixie/updates
+# live-build on Ubuntu 24.04 may generate the obsolete trixie/updates
 # security suite. Disable its generated entry and provide Debian 13's
 # current trixie-security suite explicitly via config/archives.
 # Explicitly select the systemd backend so live-build does not generate
-# live-config-sysvinit alongside systemd-sysv.
+# live-config-sysvinit alongside systemd-sys.
+# The legacy Debian Installer pulls obsolete installer packages (including
+# old kernel/bootloader packages); block OS uses Calamares instead.
 lb config \
   --mode debian \
   --distribution trixie \
@@ -51,7 +53,7 @@ lb config \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
   --security false \
-  --debian-installer live \
+  --debian-installer false \
   --bootappend-live "boot=live components username=blockos hostname=block-os locales=ja_JP.UTF-8 keyboard-layouts=jp" \
   --iso-application "block OS Desktop" \
   --iso-publisher "block OS Project" \
